@@ -8,6 +8,7 @@ npm run studio        # abre o Remotion Studio
 npm run render:cap1   # out/Capitulo1.mp4 (H.264)
 npm run render:cap2   # out/Capitulo2.mp4 (H.264)
 npm run render:cap3   # out/Capitulo3.mp4 (H.264)
+npm run render:cap4   # out/Capitulo4.mp4 (H.264)
 npm run typecheck
 npm run sfx           # regenera public/sfx/*.wav com o earshot (raiz deste repositório)
 ```
@@ -28,3 +29,9 @@ npm run sfx           # regenera public/sfx/*.wav com o earshot (raiz deste repo
 
 - Áudio: `public/cap3.mp3` — 99,082 s (ffprobe) → 2973 frames + 4 de respiro = **2977 frames**.
 - Tempos em `src/cap3/timing.ts`; cenas em `src/cap3/Scenes.tsx`; régua piso×teto, despertador, bateria, calendário e corrente em `src/cap3/parts.tsx`.
+
+## Capítulo 4 — O desafio e o encerramento
+
+- Áudio: `public/cap4.mp3` — 64,131 s (ffprobe) → 1924 frames + 15 de respiro final = **1939 frames**.
+- Tempos em `src/cap4/timing.ts`; cenas em `src/cap4/Scenes.tsx`.
+- O `@kevinjdejuane` aparece só na cena final; as laterais (≈120–540 px e 1380–1800 px) ficam livres para a tela final do YouTube.
