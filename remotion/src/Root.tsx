@@ -2,11 +2,15 @@ import React from "react";
 import { Composition } from "remotion";
 import { Capitulo1 } from "./cap1/Capitulo1";
 import { CAP1_FRAMES } from "./cap1/timing";
+import { Capitulo2 } from "./cap2/Capitulo2";
+import { CAP2_FRAMES } from "./cap2/timing";
 import { FPS, H, W } from "./theme";
 
 export const RemotionRoot: React.FC = () => (
   <>
     {/* O método +1º Todo Dia — Capítulo 1: o erro de tentar mudar tudo de uma vez */}
     <Composition id="Capitulo1" component={Capitulo1} durationInFrames={CAP1_FRAMES} fps={FPS} width={W} height={H} />
+    {/* Capítulo 2: a matemática invisível de um grau */}
+    <Composition id="Capitulo2" component={Capitulo2} durationInFrames={CAP2_FRAMES} fps={FPS} width={W} height={H} />
   </>
 );

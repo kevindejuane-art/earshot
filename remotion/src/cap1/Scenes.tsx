@@ -1,33 +1,12 @@
 import React from "react";
 import { AbsoluteFill, interpolate } from "remotion";
-import { enter, float, prog, s2f, shake } from "../anim";
+import { enter, float, prog, s2f } from "../anim";
 import { C, COL_L, COL_R, FONT, S_SIZE, supportStyle, titleStyle } from "../theme";
-import { Chip, Reveal, Scene, centerRow, useG } from "../ui";
+import { Chip, Reveal, Scene, Shaker, TopTitle, centerRow, dim, useG } from "../ui";
 import { Brain, Checklist, EnergyBar, SpikeChart, Timeline } from "./parts";
 import { CAP1_FRAMES, DAYS, DAYS_LIT, LIST, REACTIONS, S, T } from "./timing";
 
 const END = CAP1_FRAMES / 30;
-const dim = (c: string, a: number) => (c === C.white ? `rgba(245,245,245,${a})` : `rgba(10,10,10,${a})`);
-
-/** Título centralizado na zona superior (top 110). */
-const TopTitle: React.FC<{ at: number; until?: number; color: string; top?: number; children: React.ReactNode }> = ({
-  at,
-  until,
-  color,
-  top = 110,
-  children,
-}) => (
-  <Reveal at={at} until={until} style={{ ...centerRow, top }}>
-    <h1 style={titleStyle(color)}>{children}</h1>
-  </Reveal>
-);
-
-const Shaker: React.FC<{ times: number[]; amp?: number; children: React.ReactNode }> = ({ times, amp, children }) => {
-  const f = useG();
-  const s = shake(f, times, amp);
-  return <AbsoluteFill style={{ transform: `translate(${s.x}px, ${s.y}px)` }}>{children}</AbsoluteFill>;
-};
-
 /* ================================================================== */
 /* CENA 1 — [0:00–0:18] SEGUNDA-FEIRA + lista gigante (fundo escuro)   */
 /* ================================================================== */

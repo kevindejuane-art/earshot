@@ -1,7 +1,7 @@
 import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Sequence, interpolate, random, useCurrentFrame } from "remotion";
-import { enter, exit, float, s2f } from "./anim";
-import { C, FONT, H, S_SIZE, W } from "./theme";
+import { enter, exit, float, s2f, shake } from "./anim";
+import { C, FONT, H, S_SIZE, W, titleStyle } from "./theme";
 
 /** Frames de sobreposição entre cenas (a próxima cena faz fade por cima). */
 export const OVERLAP = 6;
@@ -147,4 +147,27 @@ export const centerRow: React.CSSProperties = {
   display: "flex",
   justifyContent: "center",
   textAlign: "center",
+};
+
+/** Cor da paleta com transparência (branco ou preto). */
+export const dim = (c: string, a: number) => (c === C.white ? `rgba(245,245,245,${a})` : `rgba(10,10,10,${a})`);
+
+/** Título centralizado na zona superior (top 110). */
+export const TopTitle: React.FC<{ at: number; until?: number; color: string; top?: number; children: React.ReactNode }> = ({
+  at,
+  until,
+  color,
+  top = 110,
+  children,
+}) => (
+  <Reveal at={at} until={until} style={{ ...centerRow, top }}>
+    <h1 style={titleStyle(color)}>{children}</h1>
+  </Reveal>
+);
+
+/** Micro screen-shake só nos impactos. */
+export const Shaker: React.FC<{ times: number[]; amp?: number; children: React.ReactNode }> = ({ times, amp, children }) => {
+  const f = useG();
+  const s = shake(f, times, amp);
+  return <AbsoluteFill style={{ transform: `translate(${s.x}px, ${s.y}px)` }}>{children}</AbsoluteFill>;
 };

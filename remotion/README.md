@@ -6,6 +6,7 @@ Vídeo manifesto **"O método +1º Todo Dia"** (16:9, 1920×1080, 30 FPS), divid
 npm install
 npm run studio        # abre o Remotion Studio
 npm run render:cap1   # out/Capitulo1.mp4 (H.264)
+npm run render:cap2   # out/Capitulo2.mp4 (H.264)
 npm run typecheck
 npm run sfx           # regenera public/sfx/*.wav com o earshot (raiz deste repositório)
 ```
@@ -16,3 +17,8 @@ npm run sfx           # regenera public/sfx/*.wav com o earshot (raiz deste repo
 - Tempos sincronizados palavra por palavra em `src/cap1/timing.ts`.
 - Cenas em `src/cap1/Scenes.tsx`, peças gráficas em `src/cap1/parts.tsx`, SFX em `src/cap1/Capitulo1.tsx`.
 - Paleta e tipografia (2 tamanhos: título 96px, apoio 44px) em `src/theme.ts`.
+
+## Capítulo 2 — A matemática invisível de um grau
+
+- Áudio: `public/cap2.mp3` — 76,434 s (ffprobe) → 2294 frames + 4 de respiro = **2298 frames**.
+- Tempos em `src/cap2/timing.ts`; cenas em `src/cap2/Scenes.tsx`; termômetro, gelo e avião em `src/cap2/parts.tsx`.
