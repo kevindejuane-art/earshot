@@ -1,0 +1,5 @@
+node_modules/
+out/
+# a raiz do repositório ignora mídia; aqui a narração e os SFX fazem parte do projeto
+!public/**/*.mp3
+!public/**/*.wav
