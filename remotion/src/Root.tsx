@@ -4,6 +4,8 @@ import { Capitulo1 } from "./cap1/Capitulo1";
 import { CAP1_FRAMES } from "./cap1/timing";
 import { Capitulo2 } from "./cap2/Capitulo2";
 import { CAP2_FRAMES } from "./cap2/timing";
+import { Capitulo3 } from "./cap3/Capitulo3";
+import { CAP3_FRAMES } from "./cap3/timing";
 import { FPS, H, W } from "./theme";
 
 export const RemotionRoot: React.FC = () => (
@@ -12,5 +14,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Capitulo1" component={Capitulo1} durationInFrames={CAP1_FRAMES} fps={FPS} width={W} height={H} />
     {/* Capítulo 2: a matemática invisível de um grau */}
     <Composition id="Capitulo2" component={Capitulo2} durationInFrames={CAP2_FRAMES} fps={FPS} width={W} height={H} />
+    {/* Capítulo 3: os três pilares do método +1º Todo Dia */}
+    <Composition id="Capitulo3" component={Capitulo3} durationInFrames={CAP3_FRAMES} fps={FPS} width={W} height={H} />
   </>
 );

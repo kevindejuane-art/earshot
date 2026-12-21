@@ -7,6 +7,7 @@
     "studio": "remotion studio src/index.ts",
     "render:cap1": "remotion render src/index.ts Capitulo1 out/Capitulo1.mp4 --codec=h264",
     "render:cap2": "remotion render src/index.ts Capitulo2 out/Capitulo2.mp4 --codec=h264",
+    "render:cap3": "remotion render src/index.ts Capitulo3 out/Capitulo3.mp4 --codec=h264",
     "typecheck": "tsc --noEmit",
     "sfx": "bash scripts/make-sfx.sh"
   },
